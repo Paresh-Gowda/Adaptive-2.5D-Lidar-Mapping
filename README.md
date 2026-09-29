@@ -1,7 +1,10 @@
 # AgniVeda | Adaptive 2.5D LiDAR Mapping
 
-## 🔗 Live Demo
+## Prototype 1
 [View Project](https://agniveda-lidar.netlify.app/)
+
+## Prototype 2
+[View Project](https://agniveda-foveagrid.vercel.app)
 
 AgniVeda is a frontend prototype developed for **Smart India Hackathon 2026 – Problem Statement 26053**, titled **“Adaptive Variable Resolution 2.5D LiDAR Mapping for Dynamic Environment Perception”**, under the **DRDO – Smart Vehicles** theme.
 
@@ -112,3 +115,8 @@ adaptive-2.5d-lidar-mapping/
 ├── vite.config.js
 └── README.md
 ```
+
+## Contributors
+
+- **[Paresh R](https://github.com/Paresh-Gowda)**
+- **Vasanth Kumar**
