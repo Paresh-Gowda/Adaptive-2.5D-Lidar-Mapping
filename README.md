@@ -112,7 +112,7 @@ adaptive-2.5d-lidar-mapping/
 ├── .gitignore
 ├── index.html
 ├── package.json
-├── vite.config.js
+├── package-lock.json
 └── README.md
 ```
 

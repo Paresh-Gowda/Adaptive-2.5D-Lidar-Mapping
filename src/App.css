@@ -1,85 +1,239 @@
-/* =========================================
-   APP
-========================================= */
-
+/* Application shell · only main content scrolls */
 .app {
   width: 100%;
   height: 100vh;
-
+  height: 100dvh;
+  min-width: 0;
   display: grid;
-  grid-template-rows: 64px minmax(0, 1fr) 34px;
-
-  background: #070b12;
-  color: #e8edf5;
-
+  grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
 }
-
-/* =========================================
-   MAIN BODY
-========================================= */
-
 .app-body {
   min-height: 0;
   min-width: 0;
-
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-
+  grid-template-columns: 216px minmax(0, 1fr);
   overflow: hidden;
 }
-
-/* =========================================
-   MAIN CONTENT
-========================================= */
-
 .main-content {
   min-width: 0;
   min-height: 0;
-
-  overflow-y: auto;
-  overflow-x: hidden;
-
-  padding: 24px;
-
-  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--pad);
+  scrollbar-gutter: stable;
+}
+.main-content > section {
+  width: 100%;
+  max-width: 1560px;
+  min-width: 0;
+  margin: 0 auto;
+  padding-bottom: 12px;
+}
+.main-content > section > * {
+  animation: av-enter 0.45s var(--ease) both;
+}
+.main-content > section > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.main-content > section > :nth-child(3) {
+  animation-delay: 130ms;
+}
+.main-content > section > :nth-child(4) {
+  animation-delay: 190ms;
 }
 
-/* =========================================
-   SCROLLBAR
-========================================= */
-
-.main-content::-webkit-scrollbar {
-  width: 6px;
+/* Shared page heading, badges and panel header */
+.page-heading,
+.perception-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(20px, 2.3vw, 32px);
 }
-
-.main-content::-webkit-scrollbar-track {
-  background: #080d14;
+.page-heading > div:first-child,
+.perception-heading > div:first-child {
+  min-width: 0;
 }
-
-.main-content::-webkit-scrollbar-thumb {
-  background: #253447;
-  border-radius: 10px;
+.eyebrow {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
 }
-
-.main-content::-webkit-scrollbar-thumb:hover {
-  background: #344961;
+.page-heading h2,
+.perception-heading h2 {
+  font-family: var(--heading-font);
+  font-size: clamp(23px, 2.4vw, 37px);
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  margin: 0 0 8px;
 }
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 700px) {
-  .app {
-    grid-template-rows: 64px minmax(0, 1fr) 34px;
-  }
-
+.page-heading p:not(.eyebrow),
+.perception-heading p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: clamp(12px, 1.05vw, 14px);
+  line-height: 1.6;
+  max-width: 75ch;
+}
+.simulation-badge,
+.engine-status,
+.analytics-status,
+.map-status,
+.model-status,
+.reference-count {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid #36534a;
+  border-radius: 6px;
+  color: var(--accent-ink);
+  background: #1b2c28;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.simulation-badge,
+.reference-count {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--muted);
+}
+.engine-status > span,
+.analytics-status > span,
+.map-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: av-pulse 2.4s ease-in-out infinite;
+}
+.card,
+.scene-card,
+.metric-card,
+.resolution-card,
+.semantic-card,
+.terrain-card,
+.detections-card,
+.perception-pipeline,
+.adaptive-stat,
+.analytics-stat,
+.analytics-card,
+.benchmark-card,
+.map25d-stats > div,
+.map25d-card,
+.map-info-card,
+.research-summary,
+.reference-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.card-header,
+.semantic-header,
+.perception-card-header {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px clamp(12px, 1.6vw, 22px);
+  border-bottom: 1px solid var(--border);
+}
+.card-header > div:first-child,
+.semantic-header > div:first-child,
+.perception-card-header > div:first-child {
+  min-width: 0;
+}
+.card-header > div:first-child > span,
+.semantic-header > div:first-child > span,
+.perception-card-header > div:first-child > span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--quiet);
+  letter-spacing: 0.045em;
+  line-height: 1.4;
+}
+.card-header h3,
+.semantic-header h3,
+.perception-card-header h3 {
+  margin-top: 4px;
+  font-family: var(--heading-font);
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.card-title,
+.analytics-card-header,
+.map-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.card-title small,
+.analytics-card-header small,
+.map-card-header small {
+  color: var(--quiet);
+  font-size: 10px;
+  font-weight: 400;
+}
+@media (max-width: 1150px) {
   .app-body {
-    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-columns: 86px minmax(0, 1fr);
   }
-
+}
+@media (max-width: 760px) {
+  .app-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
   .main-content {
-    padding: 18px;
+    grid-column: 1;
+    grid-row: 1;
+    scrollbar-gutter: auto;
+    padding: 16px 12px;
+  }
+  .page-heading,
+  .perception-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .page-heading > div:first-child,
+  .perception-heading > div:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .main-content {
+    padding: 14px 10px;
+  }
+  .card-header,
+  .semantic-header,
+  .perception-card-header {
+    padding: 12px;
+    gap: 8px;
   }
 }

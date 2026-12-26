@@ -1,52 +1,71 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
+/* AgniVeda · shared design tokens */
 :root {
-  font-family: "Inter", sans-serif;
-  color: #e8edf5;
-  background: #070b12;
+  font-family:
+    "DM Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #e7ecea;
+  background: #101418;
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
 
-* {
+  --bg: #101418;
+  --chrome: #14191e;
+  --panel: #1a2025;
+  --panel-raised: #20282e;
+  --inset: #11171b;
+  --border: #303a40;
+  --line: #293239;
+  --text: #e7ecea;
+  --muted: #a1adb2;
+  --quiet: #819097;
+  --accent: #80d5b4;
+  --accent-ink: #a0e5c9;
+  --accent-bg: #213a34;
+  --amber: #e9b77c;
+  --violet: #c5a7eb;
+  --danger: #e19a91;
+  --blue: #96badb;
+  --heading-font: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --radius: 12px;
+  --gap: clamp(12px, 1.6vw, 22px);
+  --pad: clamp(14px, 2.1vw, 30px);
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
-
-html {
-  background: #070b12;
-}
-
-body {
+html,
+body,
+#root {
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background:
-    radial-gradient(
-      circle at 70% 20%,
-      rgba(0, 170, 255, 0.06),
-      transparent 30%
-    ),
-    #070b12;
+  min-width: 0;
+  min-height: 100%;
 }
-
+body {
+  background: var(--bg);
+}
 button,
 input,
 select,
 textarea {
   font: inherit;
 }
-
 button {
   cursor: pointer;
 }
-
 a {
   color: inherit;
   text-decoration: none;
 }
-
 h1,
 h2,
 h3,
@@ -54,7 +73,70 @@ h4,
 p {
   margin: 0;
 }
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+::selection {
+  background: var(--accent);
+  color: var(--inset);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #46565b var(--bg);
+}
 
-#root {
-  min-height: 100vh;
+@keyframes av-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes av-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes av-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes av-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
